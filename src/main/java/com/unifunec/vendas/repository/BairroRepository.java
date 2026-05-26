@@ -1,5 +1,9 @@
 package com.unifunec.vendas.repository;
 
-public interface BairroRepository {
-    
+import org.springframework.data.jpa.repository.JpaRepository;
+import com.unifunec.vendas.models.Bairro;
+
+public interface BairroRepository extends JpaRepository<Bairro, Integer> {
+    Bairro findByNomebairro(String nomebairro);
+
 }
