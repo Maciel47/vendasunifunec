@@ -5,7 +5,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.unifunec.vendas.models.Bairro;
 import com.unifunec.vendas.models.Cep;
 import com.unifunec.vendas.service.CepService;
 import org.springframework.web.bind.annotation.PostMapping;
