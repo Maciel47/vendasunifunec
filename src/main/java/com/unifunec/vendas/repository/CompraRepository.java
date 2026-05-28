@@ -1,5 +1,9 @@
 package com.unifunec.vendas.repository;
 
-public interface CompraRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import com.unifunec.vendas.models.Compra;
+
+public interface CompraRepository extends JpaRepository<Compra, Integer> {
     
 }

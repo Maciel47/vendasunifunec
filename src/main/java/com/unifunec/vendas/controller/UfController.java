@@ -16,46 +16,42 @@ import com.unifunec.vendas.service.UfService;
 
 import jakarta.transaction.Transactional;
 
-
-
 @RestController
 @RequestMapping("/ufs")
 public class UfController {
 
-private final UfService ufService;
+    private final UfService ufService;
 
     public UfController(UfService ufService) {
         this.ufService = ufService;
-        
+
     }
 
-   @GetMapping("")
-   public List<Uf> getAllUfs() {
-       return ufService.getAllUfs();
-   }  
-   
-   @GetMapping("/{id}")
-   public Uf getUfId(@PathVariable Integer id) {
-       return ufService.getUfId(id);
-   }
+    @GetMapping("")
+    public List<Uf> getAllUfs() {
+        return ufService.getAllUfs();
+    }
 
-   @DeleteMapping("/{id}")
-   public void deletaUfId(@PathVariable Integer id) {
-       ufService.apagaUfId(id);
-   }
+    @GetMapping("/{id}")
+    public Uf getUfId(@PathVariable Integer id) {
+        return ufService.getUfId(id);
+    }
 
-   @PostMapping("")
-   public Uf postUf(@RequestBody Uf uf) {       
-       return ufService.salvaUf(uf);
+    @DeleteMapping("/{id}")
+    public void deletaUfId(@PathVariable Integer id) {
+        ufService.apagaUfId(id);
+    }
 
-   }
+    @PostMapping("")
+    public Uf postUf(@RequestBody Uf uf) {
+        return ufService.salvaUf(uf);
 
-   @PutMapping("/{id}")
-   @Transactional
-   public Uf putUf(@RequestBody Uf uf, @PathVariable Integer id) {
-       return ufService.atualizaUf(uf, id);
-   }
-   
+    }
 
+    @PutMapping("/{id}")
+    @Transactional
+    public Uf putUf(@RequestBody Uf uf, @PathVariable Integer id) {
+        return ufService.atualizaUf(uf, id);
+    }
 
 }

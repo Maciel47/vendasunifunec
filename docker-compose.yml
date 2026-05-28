@@ -1,0 +1,48 @@
+services:
+  backend:
+    image: eclipse-temurin:17-jdk
+    ports:
+      - "8090:8090"
+    volumes:
+      - ./:/app
+    command: ./mvnw spring-boot:run
+    networks:
+      - unifunec-backend
+    depends_on:
+      postgresql:
+        condition: service_healthy
+    working_dir: /app
+    container_name: unifunec-backend
+
+  postgresql:
+    image: postgres:18.4-trixie
+    ports:
+      - "5432:5432"
+    volumes:
+      - "unifunec-pgsql-data:/var/lib/postgresql"
+    networks:
+      - unifunec-backend
+    environment:
+      POSTGRES_DB: "${DB_DATABASE}"
+      POSTGRES_USER: "${DB_USERNAME}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:-secret}"
+    healthcheck:
+      test:
+        - CMD
+        - pg_isready
+        - "-q"
+        - "-d"
+        - "${DB_DATABASE}"
+        - "-U"
+        - "${DB_USERNAME}"
+      retries: 3
+      timeout: 5s
+    container_name: unifunec-pgsql
+
+volumes:
+  unifunec-pgsql-data:
+    driver: local
+
+networks:
+  unifunec-backend:
+    driver: bridge
